@@ -1,12 +1,19 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
 package main;
 
-import modelo.Capitulo;
-import modelo.Libro;
+import controlador.ControladorUrgente;
 
+/**
+ *
+ * @author brendallnuevo
+ */
 public class Principal {
+
     public static void main(String[] args) {
-        Libro libro = new Libro();
-        libro.agregarContenido(new Capitulo("Introducción", "Tema del libro"));
-        System.out.println(libro.getContenidos().size());
+        ControladorUrgente control = new ControladorUrgente();
+        control.inicioMenu();
     }
 }

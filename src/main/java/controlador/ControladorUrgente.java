@@ -1,0 +1,243 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package controlador;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import modelo.Libro;
+import modelo.PaginaActividad;
+import modelo.PaginaInformativa;
+import vista.GUI_Lectura;
+import vista.GUI_Portada;
+import vista.GUI_Resultados;
+import javax.swing.JOptionPane;
+
+public class ControladorUrgente implements ActionListener {
+
+    private GUI_Portada vista = new GUI_Portada();
+    private GUI_Lectura lectura;
+    private GUI_Resultados resultados;
+    private Libro libro = new Libro();
+    private PaginaActividad actividad;
+    private int paginaActual = 0;
+    private int posicionActividad = -1;
+    private int posicionPregunta = -1;
+    private int respuesta = 0;
+
+    public ControladorUrgente() {
+        vista.addPortadaListener(this);
+        cargarActividad();
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String op = e.getActionCommand();
+
+        try {
+            switch (op) {
+                case "INICIO":
+                    abrirLectura();
+                    break;
+                case "OP1":
+                    seleccionarRespuesta(1);
+                    break;
+                case "OP2":
+                    seleccionarRespuesta(2);
+                    break;
+                case "OP3":
+                    seleccionarRespuesta(3);
+                    break;
+                case "ANTERIOR":
+                    anterior();
+                    break;
+                case "SIGUIENTE":
+                    siguiente();
+                    break;
+                case "REINTENTAR":
+                    reintentar();
+                    break;
+                case "INTENTOS":
+                    consultarIntentos();
+                    break;
+                case "MENU":
+                    resultados.dispose();
+                    inicioMenu();
+                    break;
+                case "SALIR":
+                    resultados.dispose();
+                    vista.dispose();
+                    break;
+            }
+        } catch (IllegalArgumentException | IllegalStateException
+                | IndexOutOfBoundsException ex) {
+            JOptionPane.showMessageDialog(vista, ex.getMessage());
+        }
+    }
+
+    public void inicioMenu() {
+        vista.setLocationRelativeTo(null);
+        vista.setVisible(true);
+    }
+
+    public void abrirLectura() {
+        lectura = new GUI_Lectura();
+        lectura.addButtonListener(this);
+        paginaActual = 0;
+        posicionPregunta = -1;
+        respuesta = 0;
+        mostrarPagina();
+
+        vista.setVisible(false);
+        lectura.setLocationRelativeTo(null);
+        lectura.setVisible(true);
+    }
+
+    public void cargarActividad() {
+        String contenido = "Si recibís un aviso sin verificar y no hay indicios de ataque, "
+                + "permanecé resguardado y seguí las instrucciones oficiales de la UCR.\n\n"
+                + "Si hay un ataque en curso y podés salir por una ruta segura, alejate del peligro. "
+                + "Si la salida te expone, buscá un lugar que se pueda cerrar y resguardate.\n\n"
+                + "Consultá Alertas UCR y los canales oficiales de la Universidad.";
+
+        libro.agregarPagina(new PaginaInformativa("Amenaza o ataque en curso", 1, contenido));
+
+        String[] preguntas = {
+            "¿Qué hacés si llega un aviso sin verificar y no hay indicios de ataque?",
+            "¿Qué hacés si la única salida disponible te acerca al peligro?",
+            "¿Dónde consultás las instrucciones de la Universidad?"
+        };
+
+        String[][] opciones = {
+            {"Salir por mi cuenta", "Resguardarme y consultar avisos", "Reenviar el mensaje"},
+            {"Buscar un lugar que se pueda cerrar", "Usar esa salida", "Acercarme a observar"},
+            {"En audios reenviados", "En Alertas UCR", "En comentarios de redes"}
+        };
+
+        int[] respuestasCorrectas = {2, 1, 2};
+
+        actividad = new PaginaActividad(
+                "Actividad", 2, "Repaso de la lectura",
+                preguntas, opciones, respuestasCorrectas);
+        libro.agregarPagina(actividad);
+
+        // Recorremos las páginas para localizar la actividad dentro del libro.
+        for (int i = 0; i < libro.obtenerCantidadPaginas(); i++) {
+            if (libro.obtenerPagina(i) instanceof PaginaActividad) {
+                posicionActividad = i;
+            }
+        }
+    }
+
+    public void seleccionarRespuesta(int opcion) {
+        if (posicionPregunta >= 0) {
+            respuesta = opcion;
+            lectura.mostrarAviso("Opción " + opcion + " seleccionada");
+        }
+    }
+
+    private void mostrarPagina() {
+        lectura.mostrarPagina("U-rgente", libro.obtenerPagina(paginaActual).mostrarContenido(),
+                actividad.puedeRealizarIntento());
+        lectura.habilitarBotones(paginaActual > 0,
+                paginaActual < libro.obtenerCantidadPaginas() - 1);
+    }
+
+    public void anterior() {
+        if (paginaActual > 0) {
+            paginaActual--;
+            posicionPregunta = -1;
+            respuesta = 0;
+            mostrarPagina();
+        }
+    }
+
+    public void siguiente() {
+        if (posicionPregunta == -1) {
+            // La cantidad de páginas establece el límite de la navegación.
+            if (paginaActual < libro.obtenerCantidadPaginas() - 1) {
+                paginaActual++;
+            } else {
+                return;
+            }
+
+            if (paginaActual == posicionActividad) {
+                if (!actividad.puedeRealizarIntento()) {
+                    mostrarResultados();
+                    return;
+                }
+                actividad.limpiarRespuestas();
+                posicionPregunta = 0;
+                actualizarVista();
+            } else {
+                mostrarPagina();
+            }
+            return;
+        }
+
+        if (respuesta == 0) {
+            lectura.mostrarAviso("Elegí una opción");
+            return;
+        }
+
+        actividad.registrarRespuesta(posicionPregunta, respuesta);
+        respuesta = 0;
+
+        if (posicionPregunta < 2) {
+            posicionPregunta++;
+            actualizarVista();
+        } else {
+            actividad.guardarIntento();
+            mostrarResultados();
+        }
+    }
+
+    public void actualizarVista() {
+        lectura.habilitarBotones(paginaActual > 0, true);
+        lectura.mostrarPregunta(
+                posicionPregunta + 1,
+                libro.obtenerPagina(paginaActual).mostrarContenido() + "\n\n"
+                + actividad.getPregunta(posicionPregunta),
+                actividad.getOpcion(posicionPregunta, 0),
+                actividad.getOpcion(posicionPregunta, 1),
+                actividad.getOpcion(posicionPregunta, 2));
+    }
+
+    public void mostrarResultados() {
+        resultados = new GUI_Resultados();
+        resultados.addButtonListener(this);
+        resultados.mostrarResultado(actividad.calcularRespuestasCorrectas());
+        resultados.mostrarIntentos(actividad.getCantidadIntentos(), actividad.puedeRealizarIntento());
+
+        lectura.dispose();
+        resultados.setLocationRelativeTo(null);
+        resultados.setVisible(true);
+    }
+
+    public void reintentar() {
+        if (actividad.puedeRealizarIntento()) {
+            resultados.dispose();
+            abrirLectura();
+            siguiente();
+        }
+    }
+
+    public void consultarIntentos() {
+        String[] opciones = {"A", "B", "C"};
+        String mensaje = "";
+
+        for (int i = 1; i <= actividad.getCantidadIntentos(); i++) {
+            int[] intento = actividad.consultarIntento(i);
+            mensaje = mensaje + "Intento " + i + ": ";
+
+            for (int j = 0; j < intento.length; j++) {
+                mensaje = mensaje + opciones[intento[j] - 1] + " ";
+            }
+
+            mensaje = mensaje + "\n";
+        }
+
+        resultados.mostrarHistorial(mensaje);
+    }
+}
