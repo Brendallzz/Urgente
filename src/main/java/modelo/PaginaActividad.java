@@ -8,212 +8,225 @@ package modelo;
  *
  * @author brendallnuevo
  */
-  
+public class PaginaActividad extends Pagina {
 
-    public class PaginaActividad extends Pagina {
+    private String[] preguntas;
 
-        private String[] preguntas;
+    private String[][] opciones;
 
-        private String[][] opciones;
+    private int[] respuestasCorrectas;
 
-        private int[] respuestasCorrectas;
+    private int[] respuestasSeleccionadas;
 
-        private int[] respuestasSeleccionadas;
+    private int[][] historial;
 
-        private int[][] historial;
+    private int cantidadIntentos;
 
-        private int cantidadIntentos;
+    public PaginaActividad(
+            String titulo,
+            int numeroPagina,
+            String contenido,
+            String[] preguntas,
+            String[][] opciones,
+            int[] respuestasCorrectas) {
 
-        public PaginaActividad(
-                String titulo,
-                int numeroPagina,
-                String contenido,
-                String[] preguntas,
-                String[][] opciones,
-                int[] respuestasCorrectas) {
-            super(titulo, numeroPagina, contenido);
+        super(titulo, numeroPagina, contenido);
 
-            if (preguntas.length != 3
-                    || opciones.length != 3
-                    || respuestasCorrectas.length != 3) {
+        if (preguntas.length == 0
+                || preguntas.length != opciones.length
+                || preguntas.length != respuestasCorrectas.length) {
+
+            throw new IllegalArgumentException(
+                    "La cantidad de preguntas, opciones y respuestas debe coincidir."
+            );
+        }
+
+        for (int i = 0; i < opciones.length; i++) {
+
+            if (opciones[i].length != 3) {
 
                 throw new IllegalArgumentException(
-                        "la actividad debe contener 3 preguntas");
-
-            }
-
-            for (int i = 0; i < opciones.length; i++) {
-
-                if (opciones[i].length != 3) {
-
-                    throw new IllegalArgumentException(
-                            "cada pregunta tiene que tener 3 opciones"
-                    );
-                }
-
-            }
-
-            this.preguntas = preguntas;
-
-            this.opciones = opciones;
-
-            this.respuestasCorrectas = respuestasCorrectas;
-
-            this.respuestasSeleccionadas = new int[3];
-
-            this.historial = new int[3][3];
-
-            this.cantidadIntentos = 0;
-
-        }
-
-        @Override
-        public String mostrarContenido() {
-            return getTitulo()
-                    + "\n\n"
-                    + getContenido();
-        }
-
-        public String getPregunta(int posicion) {
-            if (posicion < 0 || posicion >= preguntas.length) {
-                throw new IndexOutOfBoundsException(
-                        "La pregunta solicitada no existe."
+                        "Cada pregunta tiene que tener 3 opciones."
                 );
             }
-            return preguntas[posicion];
         }
 
-        public String getOpcion(
-                int posicionPregunta,
-                int posicionOpcion
-        ) {
-            if (posicionPregunta < 0
-                    || posicionPregunta >= opciones.length) {
+        this.preguntas = preguntas;
 
-                throw new IndexOutOfBoundsException(
-                        "La pregunta solicitada no existe."
-                );
+        this.opciones = opciones;
 
-            }
+        this.respuestasCorrectas = respuestasCorrectas;
 
-            if (posicionOpcion < 0
-                    || posicionOpcion >= opciones[posicionPregunta].length) {
+        this.respuestasSeleccionadas = new int[preguntas.length];
 
-                throw new IndexOutOfBoundsException(
-                        "La opción solicitada no existe.");
+        this.historial = new int[3][preguntas.length];
 
-            }
-            return opciones[posicionPregunta][posicionOpcion];
+        this.cantidadIntentos = 0;
+    }
+
+    @Override
+    public String mostrarContenido() {
+        return getContenido();
+    }
+
+    public String getPregunta(int posicion) {
+
+        if (posicion < 0 || posicion >= preguntas.length) {
+
+            throw new IndexOutOfBoundsException(
+                    "La pregunta solicitada no existe."
+            );
         }
 
-        public void registrarRespuesta(
-                int posicionPregunta,
-                int respuesta) {
+        return preguntas[posicion];
+    }
 
-            if (posicionPregunta < 0
-                    || posicionPregunta >= respuestasSeleccionadas.length) {
-                throw new IndexOutOfBoundsException(
-                        "La pregunta indicada no existe."
-                );
+    public String getOpcion(
+            int posicionPregunta,
+            int posicionOpcion) {
 
-            }
-            if (respuesta < 1 || respuesta > 3) {
+        if (posicionPregunta < 0
+                || posicionPregunta >= opciones.length) {
 
-                throw new IllegalArgumentException(
-                        "La respuesta debe estar entre 1 y 3."
-                );
-            }
-            respuestasSeleccionadas[posicionPregunta] = respuesta;
+            throw new IndexOutOfBoundsException(
+                    "La pregunta solicitada no existe."
+            );
         }
 
-        public int calcularRespuestasCorrectas() {
+        if (posicionOpcion < 0
+                || posicionOpcion >= opciones[posicionPregunta].length) {
 
-            int correctas = 0;
-
-            for (int i = 0;
-                    i < respuestasCorrectas.length;
-                    i++) {
-
-                if (respuestasSeleccionadas[i]
-                        == respuestasCorrectas[i]) {
-
-                    correctas++;
-                }
-            }
-
-            return correctas;
+            throw new IndexOutOfBoundsException(
+                    "La opción solicitada no existe."
+            );
         }
 
-        public void guardarIntento() {
+        return opciones[posicionPregunta][posicionOpcion];
+    }
 
-            if (cantidadIntentos >= historial.length) {
+    public void registrarRespuesta(
+            int posicionPregunta,
+            int respuesta) {
+
+        if (posicionPregunta < 0
+                || posicionPregunta >= respuestasSeleccionadas.length) {
+
+            throw new IndexOutOfBoundsException(
+                    "La pregunta indicada no existe."
+            );
+        }
+
+        if (respuesta < 1 || respuesta > 3) {
+
+            throw new IllegalArgumentException(
+                    "La respuesta debe estar entre 1 y 3."
+            );
+        }
+
+        respuestasSeleccionadas[posicionPregunta] = respuesta;
+    }
+
+    public int calcularRespuestasCorrectas() {
+
+        int correctas = 0;
+
+        for (int i = 0;
+                i < respuestasCorrectas.length;
+                i++) {
+
+            if (respuestasSeleccionadas[i]
+                    == respuestasCorrectas[i]) {
+
+                correctas++;
+            }
+        }
+
+        return correctas;
+    }
+
+    public void guardarIntento() {
+
+        if (cantidadIntentos >= historial.length) {
+
+            throw new IllegalStateException(
+                    "Ya se realizaron los tres intentos."
+            );
+        }
+
+        for (int i = 0;
+                i < respuestasSeleccionadas.length;
+                i++) {
+
+            if (respuestasSeleccionadas[i] == 0) {
 
                 throw new IllegalStateException(
-                        "Ya se realizaron los tres intentos."
+                        "Debe contestar todas las preguntas."
                 );
             }
-
-            for (int i = 0;
-                    i < respuestasSeleccionadas.length;
-                    i++) {
-
-                if (respuestasSeleccionadas[i] == 0) {
-
-                    throw new IllegalStateException(
-                            "Debe contestar las tres preguntas."
-                    );
-                }
-            }
-
-            for (int i = 0;
-                    i < respuestasSeleccionadas.length;
-                    i++) {
-
-                historial[cantidadIntentos][i]
-                        = respuestasSeleccionadas[i];
-            }
-
-            cantidadIntentos++;
         }
 
-        public int[] consultarIntento(int numeroIntento) {
+        for (int i = 0;
+                i < respuestasSeleccionadas.length;
+                i++) {
 
-            if (numeroIntento < 1
-                    || numeroIntento > cantidadIntentos) {
-
-                throw new IndexOutOfBoundsException(
-                        "El intento solicitado no existe."
-                );
-            }
-
-            int[] intentoConsultado = new int[3];
-
-            for (int i = 0;
-                    i < intentoConsultado.length;
-                    i++) {
-
-                intentoConsultado[i]
-                        = historial[numeroIntento - 1][i];
-            }
-
-            return intentoConsultado;
+            historial[cantidadIntentos][i]
+                    = respuestasSeleccionadas[i];
         }
 
-        public void limpiarRespuestas() {
+        cantidadIntentos++;
+    }
 
-            for (int i = 0;
-                    i < respuestasSeleccionadas.length;
-                    i++) {
+    public int[] consultarIntento(int numeroIntento) {
 
-                respuestasSeleccionadas[i] = 0;
-            }
+        if (numeroIntento < 1
+                || numeroIntento > cantidadIntentos) {
+
+            throw new IndexOutOfBoundsException(
+                    "El intento solicitado no existe."
+            );
         }
 
-        public int getCantidadIntentos() {
-            return cantidadIntentos;
+        int[] intentoConsultado = new int[preguntas.length];
+
+        for (int i = 0;
+                i < intentoConsultado.length;
+                i++) {
+
+            intentoConsultado[i]
+                    = historial[numeroIntento - 1][i];
         }
 
-        public boolean puedeRealizarIntento() {
-            return cantidadIntentos < 3;
+        return intentoConsultado;
+    }
+
+    public void limpiarRespuestas() {
+
+        for (int i = 0;
+                i < respuestasSeleccionadas.length;
+                i++) {
+
+            respuestasSeleccionadas[i] = 0;
         }
     }
+
+    public int getCantidadIntentos() {
+        return cantidadIntentos;
+    }
+
+    public boolean puedeRealizarIntento() {
+        return cantidadIntentos < 3;
+    }
+
+    public int getCantidadPreguntas() {
+        return preguntas.length;
+    }
+
+    public boolean verificarRespuesta(int posicionPregunta, int respuesta) {
+
+        if (respuesta == respuestasCorrectas[posicionPregunta]) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}

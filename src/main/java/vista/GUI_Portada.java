@@ -9,8 +9,8 @@ package vista;
  * @author USUARIO
  */
 public class GUI_Portada extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Portada.class.getName());
+
+ 
 
     /**
      * Creates new form GUI_Portada
@@ -18,10 +18,12 @@ public class GUI_Portada extends javax.swing.JFrame {
     public GUI_Portada() {
         initComponents();
     }
-     
+
     public void addPortadaListener(java.awt.event.ActionListener listener) {
         btn_Empezar.setActionCommand("INICIO");
         btn_Empezar.addActionListener(listener);
+        btn_Salir.setActionCommand("SALIR");
+        btn_Salir.addActionListener(listener);
     }
 
     /**
@@ -36,86 +38,68 @@ public class GUI_Portada extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         txt_Tema = new javax.swing.JLabel();
         txt_Titulo = new javax.swing.JLabel();
-        txt_Miembros = new javax.swing.JLabel();
         txt_Nombre1 = new javax.swing.JLabel();
         txt_Nombre2 = new javax.swing.JLabel();
         btn_Empezar = new javax.swing.JButton();
+        btn_Salir = new javax.swing.JButton();
+        txt_Informacion = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        lbl_Fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(960, 540));
 
         jPanel1.setBackground(new java.awt.Color(51, 153, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(960, 540));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        txt_Tema.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
-        txt_Tema.setText("Guía para los Estudiantes de la Universidad de Costa Rica");
+        txt_Tema.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txt_Tema.setForeground(new java.awt.Color(255, 255, 255));
+        txt_Tema.setText("SEGURIDAD UNIVERSITARIA");
+        jPanel1.add(txt_Tema, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 350, 37));
 
         txt_Titulo.setFont(new java.awt.Font("Rockwell", 1, 48)); // NOI18N
-        txt_Titulo.setText("URGENTE");
+        txt_Titulo.setForeground(new java.awt.Color(153, 0, 51));
+        txt_Titulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Logo_1.png"))); // NOI18N
+        jPanel1.add(txt_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 130, 420, 110));
 
-        txt_Miembros.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
-        txt_Miembros.setText("Miembros");
-        txt_Miembros.setToolTipText("");
-
-        txt_Nombre1.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
+        txt_Nombre1.setBackground(new java.awt.Color(255, 255, 255));
+        txt_Nombre1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txt_Nombre1.setForeground(new java.awt.Color(255, 255, 255));
         txt_Nombre1.setText("Brendall Rodriguez villalobos");
+        jPanel1.add(txt_Nombre1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 450, 360, -1));
 
-        txt_Nombre2.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
+        txt_Nombre2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txt_Nombre2.setForeground(new java.awt.Color(255, 255, 255));
         txt_Nombre2.setText("Gianfranco Barahona López");
+        jPanel1.add(txt_Nombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, -1, -1));
 
-        btn_Empezar.setFont(new java.awt.Font("Consolas", 1, 36)); // NOI18N
+        btn_Empezar.setBackground(new java.awt.Color(153, 0, 0));
+        btn_Empezar.setFont(new java.awt.Font("Anton", 1, 36)); // NOI18N
+        btn_Empezar.setForeground(new java.awt.Color(255, 255, 255));
         btn_Empezar.setText("Empezar");
         btn_Empezar.addActionListener(this::btn_EmpezarActionPerformed);
+        jPanel1.add(btn_Empezar, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 350, 240, 60));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addComponent(txt_Titulo))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(txt_Tema, javax.swing.GroupLayout.PREFERRED_SIZE, 695, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(txt_Nombre1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txt_Miembros))
-                            .addComponent(txt_Nombre2)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(130, 130, 130)
-                        .addComponent(btn_Empezar)))
-                .addContainerGap(247, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(txt_Titulo)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 394, Short.MAX_VALUE)
-                        .addComponent(btn_Empezar, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txt_Tema, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(9, 9, 9)
-                                .addComponent(txt_Miembros, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(73, 73, 73)
-                                .addComponent(txt_Nombre1)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txt_Nombre2)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-        );
+        btn_Salir.setBackground(new java.awt.Color(102, 0, 0));
+        btn_Salir.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btn_Salir.setForeground(new java.awt.Color(255, 255, 255));
+        btn_Salir.setText("Salir");
+        jPanel1.add(btn_Salir, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 420, 80, 40));
+
+        txt_Informacion.setBackground(new java.awt.Color(255, 255, 255));
+        txt_Informacion.setFont(new java.awt.Font("Anton", 1, 24)); // NOI18N
+        txt_Informacion.setForeground(new java.awt.Color(255, 255, 255));
+        txt_Informacion.setText("Prepararse tambien es protegerse");
+        jPanel1.add(txt_Informacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 250, -1, -1));
+
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Libro interactivo para estudiantes de la UCR");
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 290, -1, 40));
+
+        lbl_Fondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Fondoo_1.png"))); // NOI18N
+        jPanel1.add(lbl_Fondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -125,7 +109,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 541, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1191, Short.MAX_VALUE)
         );
 
         pack();
@@ -138,32 +122,15 @@ public class GUI_Portada extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Portada().setVisible(true));
-    }
+  
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_Empezar;
+    private javax.swing.JButton btn_Salir;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel txt_Miembros;
+    private javax.swing.JLabel lbl_Fondo;
+    private javax.swing.JLabel txt_Informacion;
     private javax.swing.JLabel txt_Nombre1;
     private javax.swing.JLabel txt_Nombre2;
     private javax.swing.JLabel txt_Tema;

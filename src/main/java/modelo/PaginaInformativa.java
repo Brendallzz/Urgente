@@ -8,22 +8,18 @@ package modelo;
  *
  * @author brendallnuevo
  */
-public class PaginaInformativa extends Pagina{
-    
+public class PaginaInformativa extends Pagina {
+
     public PaginaInformativa(String titulo,
             int numeroPagina,
-            String contenido){
-        
-        
+            String contenido) {
+
         super(titulo, numeroPagina, contenido);
     }
 
     @Override
     public String mostrarContenido() {
-        
-        return "Pagina " + getNumeroPagina()
-                + "\n\n" + getTitulo()
-                + "\n\n" + getContenido();
+        return getContenido();
     }
-    
+
 }
