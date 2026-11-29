@@ -30,7 +30,9 @@ public class GUI_Lectura3 extends javax.swing.JFrame {
         btn_Opcion3.setActionCommand("OP3");
         btnAnterior.setActionCommand("ANTERIOR");
         btnSiguiente.setActionCommand("SIGUIENTE");
+        btnMenuLectura3.setActionCommand("MENU");
 
+        btnMenuLectura3.addActionListener(listener);
         btn_Opcion1.addActionListener(listener);
         btn_Opcion2.addActionListener(listener);
         btn_Opcion3.addActionListener(listener);
@@ -43,6 +45,7 @@ public class GUI_Lectura3 extends javax.swing.JFrame {
         lbl_Pagina3.setText("Página 3");
 
         txt_Contenido.setText(contenido);
+        txt_Contenido.setCaretPosition(0);
 
         txt_Lectura.setVisible(true);
 
@@ -180,6 +183,7 @@ public class GUI_Lectura3 extends javax.swing.JFrame {
         lbl_RetroAlimentacion = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txt_Pregunta = new javax.swing.JTextArea();
+        btnMenuLectura3 = new javax.swing.JButton();
         lbl_FondoPagina3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -279,6 +283,12 @@ public class GUI_Lectura3 extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 145, 520, 90));
 
+        btnMenuLectura3.setBackground(new java.awt.Color(102, 0, 0));
+        btnMenuLectura3.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
+        btnMenuLectura3.setForeground(new java.awt.Color(255, 255, 255));
+        btnMenuLectura3.setText("Menu");
+        getContentPane().add(btnMenuLectura3, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 20, 120, 40));
+
         lbl_FondoPagina3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/FondoLectura.png"))); // NOI18N
         getContentPane().add(lbl_FondoPagina3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
@@ -291,6 +301,7 @@ public class GUI_Lectura3 extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnterior;
+    private javax.swing.JButton btnMenuLectura3;
     private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btn_Opcion1;
     private javax.swing.JButton btn_Opcion2;

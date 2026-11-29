@@ -6,6 +6,7 @@ package vista;
 
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
+import modelo.ProgresoLibro;
 
 /**
  *
@@ -43,15 +44,14 @@ public class GUI_Resultados extends javax.swing.JFrame {
     }
 
     public void mostrarResultado(int correctas, int totalPreguntas) {
+        int errores = totalPreguntas - correctas;
+        int porcentaje = ProgresoLibro.calcularPorcentaje(correctas, totalPreguntas);
+
+        txt_mensaje.setText("Preguntas respondidas: " + totalPreguntas
+                + "     Errores: " + errores);
 
         lbl_Aciertos.setText(correctas + " / " + totalPreguntas);
-
-        if (totalPreguntas > 0) {
-            int porcentaje = correctas * 100 / totalPreguntas;
-            lbl_Porcentaje.setText(porcentaje + "%");
-        } else {
-            lbl_Porcentaje.setText("0%");
-        }
+        lbl_Porcentaje.setText(porcentaje + "%");
     }
 
     public void mostrarResultadosPaginas(int pagina1, int pagina2, int pagina3) {

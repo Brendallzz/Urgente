@@ -38,24 +38,31 @@ public class GUI_Lectura extends javax.swing.JFrame {
         lbl_RetroAlimentacion.setVisible(false);
 
         if (puedeResponder) {
-            btnSiguiente.setText("Preguntas");
+            btnSiguiente1.setText("Preguntas");
         } else {
-            btnSiguiente.setText("Resultados");
+            btnSiguiente1.setText("Resultados");
         }
+
+        btnMenuLectura.setText("Menú");
     }
 
     public void addButtonListener(ActionListener listener) {
+
         btnOpcion1.setActionCommand("OP1");
         btnOpcion2.setActionCommand("OP2");
         btnOpcion3.setActionCommand("OP3");
-        btnSiguiente.setActionCommand("SIGUIENTE");
+
+        btnSiguiente1.setActionCommand("SIGUIENTE");
         btnAnterior.setActionCommand("ANTERIOR");
+        btnMenuLectura.setActionCommand("MENU");
 
         btnOpcion1.addActionListener(listener);
         btnOpcion2.addActionListener(listener);
         btnOpcion3.addActionListener(listener);
-        btnSiguiente.addActionListener(listener);
+
+        btnSiguiente1.addActionListener(listener);
         btnAnterior.addActionListener(listener);
+        btnMenuLectura.addActionListener(listener);
     }
 
     public void mostrarPregunta(int numero, String enunciado,
@@ -82,12 +89,13 @@ public class GUI_Lectura extends javax.swing.JFrame {
         lbl_OpcionA.setVisible(true);
         lbl_OpcionB.setVisible(true);
 
-        btnSiguiente.setText("Siguiente");
+        btnSiguiente1.setText("Siguiente");
+        btnMenuLectura.setText("Menú");
 
         lbl_RetroAlimentacion.setVisible(false);
 
         if (numero == cantidadPreguntas) {
-            btnSiguiente.setText("Continuar");
+            btnSiguiente1.setText("Continuar");
         }
     }
 
@@ -120,8 +128,9 @@ public class GUI_Lectura extends javax.swing.JFrame {
     }
 
     public void habilitarBotones(boolean anterior, boolean siguiente) {
+
         btnAnterior.setEnabled(anterior);
-        btnSiguiente.setEnabled(siguiente);
+        btnSiguiente1.setEnabled(siguiente);
     }
 
     public void mostrarAviso(String mensaje) {
@@ -155,9 +164,10 @@ public class GUI_Lectura extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         btnAnterior = new javax.swing.JButton();
-        btnSiguiente = new javax.swing.JButton();
+        btnMenuLectura = new javax.swing.JButton();
         btnOpcion1 = new javax.swing.JButton();
         btnOpcion2 = new javax.swing.JButton();
+        btnSiguiente1 = new javax.swing.JButton();
         lbl_Logo = new javax.swing.JLabel();
         lbl_Pregunta = new javax.swing.JTextArea();
         lbl_Lectura = new javax.swing.JTextArea();
@@ -183,11 +193,11 @@ public class GUI_Lectura extends javax.swing.JFrame {
         btnAnterior.setText("Anterior");
         jPanel1.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 470, 120, 40));
 
-        btnSiguiente.setBackground(new java.awt.Color(102, 0, 0));
-        btnSiguiente.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
-        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
-        btnSiguiente.setText("Siguiente");
-        jPanel1.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 470, 120, 40));
+        btnMenuLectura.setBackground(new java.awt.Color(102, 0, 0));
+        btnMenuLectura.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
+        btnMenuLectura.setForeground(new java.awt.Color(255, 255, 255));
+        btnMenuLectura.setText("Menu");
+        jPanel1.add(btnMenuLectura, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 20, 120, 40));
 
         btnOpcion1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/RespuestaA.png"))); // NOI18N
         btnOpcion1.setBorderPainted(false);
@@ -203,6 +213,12 @@ public class GUI_Lectura extends javax.swing.JFrame {
         btnOpcion2.setFocusPainted(false);
         btnOpcion2.addActionListener(this::btnOpcion2ActionPerformed);
         jPanel1.add(btnOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 210, 340, 230));
+
+        btnSiguiente1.setBackground(new java.awt.Color(102, 0, 0));
+        btnSiguiente1.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
+        btnSiguiente1.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente1.setText("Siguiente");
+        jPanel1.add(btnSiguiente1, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 470, 120, 40));
 
         lbl_Logo.setFont(new java.awt.Font("Rockwell", 1, 48)); // NOI18N
         lbl_Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/LogoLectura.png"))); // NOI18N
@@ -315,10 +331,11 @@ public class GUI_Lectura extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnterior;
+    private javax.swing.JButton btnMenuLectura;
     private javax.swing.JButton btnOpcion1;
     private javax.swing.JButton btnOpcion2;
     private javax.swing.JButton btnOpcion3;
-    private javax.swing.JButton btnSiguiente;
+    private javax.swing.JButton btnSiguiente1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lbl_FondoLectura;

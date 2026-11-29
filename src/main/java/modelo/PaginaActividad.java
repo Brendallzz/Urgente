@@ -14,7 +14,7 @@ public class PaginaActividad extends Pagina {
 
     private String[][] opciones;
 
-    private int[] respuestasCorrectas;
+    private Evaluable[] evaluadores;
 
     private int[] respuestasSeleccionadas;
 
@@ -43,10 +43,19 @@ public class PaginaActividad extends Pagina {
 
         for (int i = 0; i < opciones.length; i++) {
 
-            if (opciones[i].length != 3) {
+            if (opciones[i].length != 2
+                    && opciones[i].length != 3) {
 
                 throw new IllegalArgumentException(
-                        "Cada pregunta tiene que tener 3 opciones."
+                        "Cada pregunta tiene que tener 2 o 3 opciones."
+                );
+            }
+
+            if (respuestasCorrectas[i] < 1
+                    || respuestasCorrectas[i] > opciones[i].length) {
+
+                throw new IllegalArgumentException(
+                        "La respuesta correcta no es válida."
                 );
             }
         }
@@ -55,7 +64,12 @@ public class PaginaActividad extends Pagina {
 
         this.opciones = opciones;
 
-        this.respuestasCorrectas = respuestasCorrectas;
+        // Cada pregunta tiene un evaluador que conoce su opción correcta.
+        this.evaluadores = new Evaluable[preguntas.length];
+
+        for (int i = 0; i < preguntas.length; i++) {
+            this.evaluadores[i] = new PreguntaOpcion(respuestasCorrectas[i]);
+        }
 
         this.respuestasSeleccionadas = new int[preguntas.length];
 
@@ -67,6 +81,11 @@ public class PaginaActividad extends Pagina {
     @Override
     public String mostrarContenido() {
         return getContenido();
+    }
+
+    @Override
+    public String mostrarContenido(int posicionPregunta) {
+        return getPregunta(posicionPregunta);
     }
 
     public String getPregunta(int posicion) {
@@ -116,10 +135,11 @@ public class PaginaActividad extends Pagina {
             );
         }
 
-        if (respuesta < 1 || respuesta > 3) {
+        if (respuesta < 1
+                || respuesta > opciones[posicionPregunta].length) {
 
             throw new IllegalArgumentException(
-                    "La respuesta debe estar entre 1 y 3."
+                    "La respuesta seleccionada no es válida."
             );
         }
 
@@ -130,13 +150,10 @@ public class PaginaActividad extends Pagina {
 
         int correctas = 0;
 
-        for (int i = 0;
-                i < respuestasCorrectas.length;
-                i++) {
+        for (int i = 0; i < respuestasSeleccionadas.length; i++) {
 
-            if (respuestasSeleccionadas[i]
-                    == respuestasCorrectas[i]) {
-
+            // Contamos con la misma regla que se usa al confirmar la respuesta.
+            if (verificarRespuesta(i, respuestasSeleccionadas[i])) {
                 correctas++;
             }
         }
@@ -153,9 +170,7 @@ public class PaginaActividad extends Pagina {
             );
         }
 
-        for (int i = 0;
-                i < respuestasSeleccionadas.length;
-                i++) {
+        for (int i = 0; i < respuestasSeleccionadas.length; i++) {
 
             if (respuestasSeleccionadas[i] == 0) {
 
@@ -165,12 +180,9 @@ public class PaginaActividad extends Pagina {
             }
         }
 
-        for (int i = 0;
-                i < respuestasSeleccionadas.length;
-                i++) {
+        for (int i = 0; i < respuestasSeleccionadas.length; i++) {
 
-            historial[cantidadIntentos][i]
-                    = respuestasSeleccionadas[i];
+            historial[cantidadIntentos][i] = respuestasSeleccionadas[i];
         }
 
         cantidadIntentos++;
@@ -188,12 +200,8 @@ public class PaginaActividad extends Pagina {
 
         int[] intentoConsultado = new int[preguntas.length];
 
-        for (int i = 0;
-                i < intentoConsultado.length;
-                i++) {
-
-            intentoConsultado[i]
-                    = historial[numeroIntento - 1][i];
+        for (int i = 0; i < intentoConsultado.length; i++) {
+            intentoConsultado[i] = historial[numeroIntento - 1][i];
         }
 
         return intentoConsultado;
@@ -201,10 +209,7 @@ public class PaginaActividad extends Pagina {
 
     public void limpiarRespuestas() {
 
-        for (int i = 0;
-                i < respuestasSeleccionadas.length;
-                i++) {
-
+        for (int i = 0; i < respuestasSeleccionadas.length; i++) {
             respuestasSeleccionadas[i] = 0;
         }
     }
@@ -223,10 +228,7 @@ public class PaginaActividad extends Pagina {
 
     public boolean verificarRespuesta(int posicionPregunta, int respuesta) {
 
-        if (respuesta == respuestasCorrectas[posicionPregunta]) {
-            return true;
-        } else {
-            return false;
-        }
+        // La posición indica cuál evaluador debe revisar la respuesta.
+        return evaluadores[posicionPregunta].evaluar(respuesta);
     }
 }

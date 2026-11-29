@@ -47,7 +47,6 @@ public class GUI_Portada extends javax.swing.JFrame {
         lbl_Fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(960, 540));
 
         jPanel1.setBackground(new java.awt.Color(51, 153, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(960, 540));
@@ -78,6 +77,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         btn_Empezar.setFont(new java.awt.Font("Anton", 1, 36)); // NOI18N
         btn_Empezar.setForeground(new java.awt.Color(255, 255, 255));
         btn_Empezar.setText("Empezar");
+        btn_Empezar.setBorder(null);
         btn_Empezar.addActionListener(this::btn_EmpezarActionPerformed);
         jPanel1.add(btn_Empezar, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 350, 240, 60));
 
@@ -85,6 +85,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         btn_Salir.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btn_Salir.setForeground(new java.awt.Color(255, 255, 255));
         btn_Salir.setText("Salir");
+        btn_Salir.setBorder(null);
         jPanel1.add(btn_Salir, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 420, 80, 40));
 
         txt_Informacion.setBackground(new java.awt.Color(255, 255, 255));
@@ -109,7 +110,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1191, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();

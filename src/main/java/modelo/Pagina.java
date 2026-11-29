@@ -9,11 +9,11 @@ package modelo;
  * @author brendallnuevo
  */
 public abstract class Pagina {
-    
+
     private String titulo;
-    
+
     private int numeroPagina;
-    
+
     private String contenido;
 
     public Pagina(String titulo, int numeroPagina, String contenido) {
@@ -33,7 +33,11 @@ public abstract class Pagina {
     public String getContenido() {
         return contenido;
     }
-    
+
     public abstract String mostrarContenido();
-    
+
+    // Una página de lectura muestra el mismo contenido en cualquier posición.
+    public String mostrarContenido(int posicionPregunta) {
+        return mostrarContenido();
+    }
 }

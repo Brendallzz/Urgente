@@ -12,7 +12,7 @@ import modelo.PaginaInformativa;
 import vista.GUI_Lectura;
 import vista.GUI_Portada;
 import vista.GUI_Resultados;
-import javax.swing.JOptionPane;
+import modelo.ProgresoLibro;
 
 public class ControladorUrgente implements ActionListener {
 
@@ -20,6 +20,7 @@ public class ControladorUrgente implements ActionListener {
     private GUI_Lectura lectura;
     private GUI_Resultados resultados;
     private Libro libro = new Libro();
+    private ProgresoLibro progreso;
     private PaginaActividad actividad;
     private int paginaActual = 0;
     private int posicionActividad = -1;
@@ -30,54 +31,65 @@ public class ControladorUrgente implements ActionListener {
     private String[] explicaciones;
 
     public ControladorUrgente() {
+        this(new ProgresoLibro());
+    }
+
+    public ControladorUrgente(ProgresoLibro progreso) {
+
+        this.progreso = progreso;
+
         vista.addPortadaListener(this);
         cargarActividad();
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
+
         String op = e.getActionCommand();
 
-        try {
-            switch (op) {
-                case "INICIO":
-                    abrirLectura();
-                    break;
-                case "OP1":
-                    seleccionarRespuesta(1);
-                    break;
-                case "OP2":
-                    seleccionarRespuesta(2);
-                    break;
-                case "OP3":
-                    seleccionarRespuesta(3);
-                    break;
-                case "ANTERIOR":
-                    anterior();
-                    break;
-                case "SIGUIENTE":
-                    siguiente();
-                    break;
-                case "REINTENTAR":
-                    reintentar();
-                    break;
-                case "INTENTOS":
-                    consultarIntentos();
-                    break;
-                case "MENU":
+        switch (op) {
+            case "INICIO":
+                abrirLectura();
+                break;
+
+            case "OP1":
+                seleccionarRespuesta(1);
+                break;
+
+            case "OP2":
+                seleccionarRespuesta(2);
+                break;
+
+            case "OP3":
+                seleccionarRespuesta(3);
+                break;
+
+            case "ANTERIOR":
+                anterior();
+                break;
+
+            case "SIGUIENTE":
+                siguiente();
+                break;
+
+            case "REINTENTAR":
+                reintentar();
+                break;
+
+            case "INTENTOS":
+                consultarIntentos();
+                break;
+
+            case "MENU":
+                volverMenu();
+                break;
+
+            case "SALIR":
+                if (resultados != null) {
                     resultados.dispose();
-                    inicioMenu();
-                    break;
-                case "SALIR":
-                    if (resultados != null) {
-                        resultados.dispose();
-                    }
-                    vista.dispose();
-                    break;
-            }
-        } catch (IllegalArgumentException | IllegalStateException
-                | IndexOutOfBoundsException ex) {
-            JOptionPane.showMessageDialog(vista, ex.getMessage());
+                }
+                vista.dispose();
+                break;
         }
     }
 
@@ -87,21 +99,28 @@ public class ControladorUrgente implements ActionListener {
     }
 
     public void abrirLectura() {
+
         lectura = new GUI_Lectura();
         lectura.addButtonListener(this);
+
         paginaActual = 0;
         posicionPregunta = -1;
         respuesta = 0;
+
         mostrarPagina();
 
-        vista.setVisible(false);
+        vista.dispose();
+
         lectura.setLocationRelativeTo(null);
         lectura.setVisible(true);
     }
 
     public void cargarActividad() {
 
-        String contenido = "Si recibís un aviso sin verificar y no hay indicios de ataque, "
+        String contenido
+                = "Objetivo de aprendizaje: identificar medidas de protección "
+                + "ante una amenaza.\n\n"
+                + "Si recibís un aviso sin verificar y no hay indicios de ataque, "
                 + "permanecé resguardado y seguí las instrucciones oficiales de la UCR.\n\n"
                 + "Si hay un ataque en curso y podés salir por una ruta segura, alejate del peligro. "
                 + "Si la salida te expone, buscá un lugar que se pueda cerrar y resguardate.\n\n"
@@ -171,7 +190,7 @@ public class ControladorUrgente implements ActionListener {
     private void mostrarPagina() {
 
         lectura.mostrarPagina("U-rgente",
-                libro.obtenerPagina(paginaActual).mostrarContenido(),
+                libro.obtenerPagina(paginaActual).mostrarContenido(posicionPregunta),
                 actividad.puedeRealizarIntento(),
                 paginaActual / 2 + 1);
 
@@ -190,6 +209,7 @@ public class ControladorUrgente implements ActionListener {
 
     public void siguiente() {
 
+        // PASAR DE LECTURA A PREGUNTAS
         if (posicionPregunta == -1) {
 
             if (paginaActual < libro.obtenerCantidadPaginas() - 1) {
@@ -207,6 +227,7 @@ public class ControladorUrgente implements ActionListener {
 
                 actividad.limpiarRespuestas();
                 posicionPregunta = 0;
+                respuesta = 0;
                 preguntaRespondida = false;
                 actualizarVista();
 
@@ -217,6 +238,7 @@ public class ControladorUrgente implements ActionListener {
             return;
         }
 
+        // COMPROBAR RESPUESTA
         if (!preguntaRespondida) {
 
             if (respuesta == 0) {
@@ -224,7 +246,8 @@ public class ControladorUrgente implements ActionListener {
                 return;
             }
 
-            actividad.registrarRespuesta(posicionPregunta, respuesta);
+            actividad.registrarRespuesta(
+                    posicionPregunta, respuesta);
 
             boolean correcta = actividad.verificarRespuesta(
                     posicionPregunta, respuesta);
@@ -232,6 +255,7 @@ public class ControladorUrgente implements ActionListener {
             lectura.mostrarRetroalimentacion(
                     correcta, explicaciones[posicionPregunta]);
 
+            // REPRODUCIR SONIDO
             if (correcta) {
                 ReproductorSonido.reproducir("correcto.mp3");
             } else {
@@ -243,15 +267,35 @@ public class ControladorUrgente implements ActionListener {
             return;
         }
 
+        // AVANZAR A LA SIGUIENTE PREGUNTA
         respuesta = 0;
         preguntaRespondida = false;
 
-        if (posicionPregunta < actividad.getCantidadPreguntas() - 1) {
+        if (posicionPregunta
+                < actividad.getCantidadPreguntas() - 1) {
+
             posicionPregunta++;
             actualizarVista();
+
         } else {
+
+            // GUARDAR EL INTENTO DE LA PAGINA 1
             actividad.guardarIntento();
-            mostrarResultados();
+
+            // GUARDAR LOS ACIERTOS EN PROGRESOLIBRO
+            progreso.guardarResultado(
+                    1,
+                    actividad.calcularRespuestasCorrectas(),
+                    actividad.getCantidadPreguntas()
+            );
+
+            // ABRIR LA PAGINA 2 COMPARTIENDO EL PROGRESO
+            ControladorCapitulo2 capitulo2
+                    = new ControladorCapitulo2(progreso);
+
+            lectura.dispose();
+
+            capitulo2.abrirLectura();
         }
     }
 
@@ -261,7 +305,7 @@ public class ControladorUrgente implements ActionListener {
 
         lectura.mostrarPregunta(
                 posicionPregunta + 1,
-                actividad.getPregunta(posicionPregunta),
+                libro.obtenerPagina(paginaActual).mostrarContenido(posicionPregunta),
                 actividad.getOpcion(posicionPregunta, 0),
                 actividad.getOpcion(posicionPregunta, 1),
                 actividad.getOpcion(posicionPregunta, 2),
@@ -322,4 +366,33 @@ public class ControladorUrgente implements ActionListener {
 
         resultados.mostrarHistorial(mensaje);
     }
+
+    public void volverMenu() {
+
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(
+                lectura != null && lectura.isVisible() ? lectura : resultados,
+                "Volver al menú inicia una sesión nueva.\n"
+                + "El avance y el historial actual no se conservarán.\n"
+                + "¿Querés continuar?",
+                "Volver al menú",
+                javax.swing.JOptionPane.YES_NO_OPTION
+        );
+
+        if (opcion == javax.swing.JOptionPane.YES_OPTION) {
+
+            if (lectura != null) {
+                lectura.dispose();
+            }
+
+            if (resultados != null) {
+                resultados.dispose();
+            }
+
+            vista.dispose();
+
+            ControladorUrgente control = new ControladorUrgente();
+            control.inicioMenu();
+        }
+    }
+
 }
