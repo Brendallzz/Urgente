@@ -232,6 +232,12 @@ public class ControladorUrgente implements ActionListener {
             lectura.mostrarRetroalimentacion(
                     correcta, explicaciones[posicionPregunta]);
 
+            if (correcta) {
+                ReproductorSonido.reproducir("correcto.mp3");
+            } else {
+                ReproductorSonido.reproducir("incorrecto.mp3");
+            }
+
             preguntaRespondida = true;
 
             return;
