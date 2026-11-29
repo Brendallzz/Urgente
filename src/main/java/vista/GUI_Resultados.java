@@ -33,7 +33,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
     }
 
     public void mostrarIntentos(int cantidad, boolean puedeReintentar) {
-        txt_mensaje.setText("Intentos: " + cantidad + " de 3");
+        lbl_Intentos.setText("Intentos: " + cantidad + " de 3");
         btn_Reintentar.setEnabled(puedeReintentar);
     }
 
@@ -43,8 +43,22 @@ public class GUI_Resultados extends javax.swing.JFrame {
     }
 
     public void mostrarResultado(int correctas, int totalPreguntas) {
-        txt_aciertos.setText("Preguntas acertadas: "
-                + correctas + " de " + totalPreguntas);
+
+        lbl_Aciertos.setText(correctas + " / " + totalPreguntas);
+
+        if (totalPreguntas > 0) {
+            int porcentaje = correctas * 100 / totalPreguntas;
+            lbl_Porcentaje.setText(porcentaje + "%");
+        } else {
+            lbl_Porcentaje.setText("0%");
+        }
+    }
+
+    public void mostrarResultadosPaginas(int pagina1, int pagina2, int pagina3) {
+
+        lbl_ResultadoPagina1.setText(pagina1 + " / 5");
+        lbl_ResultadoPagina2.setText(pagina2 + " / 5");
+        lbl_ResultadoPagina3.setText(pagina3 + " / 5");
     }
 
     /**
@@ -62,86 +76,171 @@ public class GUI_Resultados extends javax.swing.JFrame {
         btn_Salir = new javax.swing.JButton();
         txt_Resultados = new javax.swing.JLabel();
         btn_intentos = new javax.swing.JButton();
-        txt_aciertos = new javax.swing.JLabel();
         txt_mensaje = new javax.swing.JLabel();
+        lbl_Intentos = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        lbl_PreguntasAcertadas = new javax.swing.JLabel();
+        lbl_Aciertos = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        lbl_PorcentajeLetras = new javax.swing.JLabel();
+        lbl_Porcentaje = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        lbl_ResultadoPagina2 = new javax.swing.JLabel();
+        lbl_Capitulo2 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        lbl_ResultadoPagina3 = new javax.swing.JLabel();
+        lbl_Capitulo3 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        lbl_ResultadoPagina1 = new javax.swing.JLabel();
+        lbl_Capitulo1 = new javax.swing.JLabel();
+        lbl_Fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(960, 540));
 
         jPanel1.setBackground(new java.awt.Color(51, 153, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(960, 540));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btn_Reintentar.setBackground(new java.awt.Color(0, 255, 0));
+        btn_Reintentar.setBackground(new java.awt.Color(102, 0, 0));
+        btn_Reintentar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btn_Reintentar.setForeground(new java.awt.Color(255, 255, 255));
         btn_Reintentar.setText("Reintentar");
+        btn_Reintentar.setBorder(null);
         btn_Reintentar.addActionListener(this::btn_ReintentarActionPerformed);
+        jPanel1.add(btn_Reintentar, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 360, 115, 38));
 
-        btn_Menu.setBackground(new java.awt.Color(255, 255, 0));
+        btn_Menu.setBackground(new java.awt.Color(0, 0, 102));
+        btn_Menu.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btn_Menu.setForeground(new java.awt.Color(255, 255, 255));
         btn_Menu.setText("Menú");
+        btn_Menu.setBorder(null);
+        jPanel1.add(btn_Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 410, 115, 38));
 
-        btn_Salir.setBackground(new java.awt.Color(255, 0, 0));
+        btn_Salir.setBackground(new java.awt.Color(102, 0, 0));
+        btn_Salir.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btn_Salir.setForeground(new java.awt.Color(255, 255, 255));
         btn_Salir.setText("Salir");
+        btn_Salir.setBorder(null);
         btn_Salir.addActionListener(this::btn_SalirActionPerformed);
+        jPanel1.add(btn_Salir, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 460, 115, 38));
 
-        txt_Resultados.setFont(new java.awt.Font("Rockwell", 1, 48)); // NOI18N
+        txt_Resultados.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        txt_Resultados.setForeground(new java.awt.Color(255, 255, 255));
+        txt_Resultados.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txt_Resultados.setText("RESULTADOS");
+        jPanel1.add(txt_Resultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 30, 360, 45));
 
-        btn_intentos.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
-        btn_intentos.setText("Intentos Realizados");
+        btn_intentos.setBackground(new java.awt.Color(102, 0, 0));
+        btn_intentos.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btn_intentos.setForeground(new java.awt.Color(255, 255, 255));
+        btn_intentos.setText("Ver intentos");
+        btn_intentos.setBorder(null);
         btn_intentos.addActionListener(this::btn_intentosActionPerformed);
+        jPanel1.add(btn_intentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 420, 160, 40));
 
-        txt_aciertos.setFont(new java.awt.Font("Rockwell", 1, 36)); // NOI18N
-        txt_aciertos.setText("Preguntas acertadas:");
+        txt_mensaje.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        txt_mensaje.setForeground(new java.awt.Color(255, 255, 255));
+        txt_mensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txt_mensaje.setText("RESUMEN DE LA ACTIVIDAD");
+        jPanel1.add(txt_mensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 80, 600, 34));
 
-        txt_mensaje.setFont(new java.awt.Font("Rockwell", 1, 36)); // NOI18N
-        txt_mensaje.setText("Felicitaciones");
+        lbl_Intentos.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lbl_Intentos.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Intentos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jPanel1.add(lbl_Intentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 480, 180, 30));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(45, 45, 45)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(txt_aciertos)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btn_intentos)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btn_Reintentar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btn_Menu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btn_Salir, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(48, 48, 48))))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(303, 303, 303)
-                        .addComponent(txt_Resultados))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(343, 343, 343)
-                        .addComponent(txt_mensaje)))
-                .addContainerGap(332, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(txt_Resultados)
-                .addGap(18, 18, 18)
-                .addComponent(txt_mensaje)
-                .addGap(59, 59, 59)
-                .addComponent(txt_aciertos)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 103, Short.MAX_VALUE)
-                .addComponent(btn_Reintentar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_Menu, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_intentos, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btn_Salir, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29))
-        );
+        jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 0, 0), 4));
+        jPanel4.setOpaque(false);
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbl_PreguntasAcertadas.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_PreguntasAcertadas.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_PreguntasAcertadas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_PreguntasAcertadas.setText("Preguntas acertadas");
+        jPanel4.add(lbl_PreguntasAcertadas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        lbl_Aciertos.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
+        lbl_Aciertos.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Aciertos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_Aciertos.setText("0 / 15");
+        jPanel4.add(lbl_Aciertos, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 50, -1, -1));
+
+        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 160, 220, 110));
+
+        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 0, 0), 4));
+        jPanel3.setOpaque(false);
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbl_PorcentajeLetras.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_PorcentajeLetras.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_PorcentajeLetras.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_PorcentajeLetras.setText("Porcentaje");
+        jPanel3.add(lbl_PorcentajeLetras, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, -1, -1));
+
+        lbl_Porcentaje.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
+        lbl_Porcentaje.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Porcentaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_Porcentaje.setText("0%");
+        jPanel3.add(lbl_Porcentaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 50, -1, -1));
+
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 160, 170, 110));
+
+        jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 0, 0), 2));
+        jPanel6.setOpaque(false);
+        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbl_ResultadoPagina2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_ResultadoPagina2.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_ResultadoPagina2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_ResultadoPagina2.setText("0 / 5");
+        jPanel6.add(lbl_ResultadoPagina2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, -1, -1));
+
+        lbl_Capitulo2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_Capitulo2.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Capitulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_Capitulo2.setText("Pagina 2");
+        jPanel6.add(lbl_Capitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+
+        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 310, 110, 80));
+
+        jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 0, 0), 2));
+        jPanel5.setOpaque(false);
+        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbl_ResultadoPagina3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_ResultadoPagina3.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_ResultadoPagina3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_ResultadoPagina3.setText("0 / 5");
+        jPanel5.add(lbl_ResultadoPagina3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, -1, -1));
+
+        lbl_Capitulo3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_Capitulo3.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Capitulo3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_Capitulo3.setText("Pagina 3");
+        jPanel5.add(lbl_Capitulo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+
+        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 310, 110, 80));
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 0, 0), 2));
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbl_ResultadoPagina1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_ResultadoPagina1.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_ResultadoPagina1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_ResultadoPagina1.setText("0 / 5");
+        jPanel2.add(lbl_ResultadoPagina1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, -1, -1));
+
+        lbl_Capitulo1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lbl_Capitulo1.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Capitulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_Capitulo1.setText("Pagina 1");
+        jPanel2.add(lbl_Capitulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, 20));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 310, 110, 80));
+
+        lbl_Fondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Fondoo_1.png"))); // NOI18N
+        jPanel1.add(lbl_Fondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -183,8 +282,24 @@ public class GUI_Resultados extends javax.swing.JFrame {
     private javax.swing.JButton btn_Salir;
     private javax.swing.JButton btn_intentos;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JLabel lbl_Aciertos;
+    private javax.swing.JLabel lbl_Capitulo1;
+    private javax.swing.JLabel lbl_Capitulo2;
+    private javax.swing.JLabel lbl_Capitulo3;
+    private javax.swing.JLabel lbl_Fondo;
+    private javax.swing.JLabel lbl_Intentos;
+    private javax.swing.JLabel lbl_Porcentaje;
+    private javax.swing.JLabel lbl_PorcentajeLetras;
+    private javax.swing.JLabel lbl_PreguntasAcertadas;
+    private javax.swing.JLabel lbl_ResultadoPagina1;
+    private javax.swing.JLabel lbl_ResultadoPagina2;
+    private javax.swing.JLabel lbl_ResultadoPagina3;
     private javax.swing.JLabel txt_Resultados;
-    private javax.swing.JLabel txt_aciertos;
     private javax.swing.JLabel txt_mensaje;
     // End of variables declaration//GEN-END:variables
 }

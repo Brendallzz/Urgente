@@ -277,9 +277,14 @@ public class ControladorUrgente implements ActionListener {
         resultados = new GUI_Resultados();
         resultados.addButtonListener(this);
 
+        int aciertosPagina1 = actividad.calcularRespuestasCorrectas();
+
         resultados.mostrarResultado(
-                actividad.calcularRespuestasCorrectas(),
+                aciertosPagina1,
                 actividad.getCantidadPreguntas());
+
+        resultados.mostrarResultadosPaginas(
+                aciertosPagina1, 0, 0);
 
         resultados.mostrarIntentos(
                 actividad.getCantidadIntentos(),
