@@ -63,8 +63,22 @@ Cada capítulo incluye cinco preguntas, para un total de quince. Después de res
 - [Documentación técnica](Documentacion/DocumentacionTecnical.pdf)
 - [Matriz de casos de prueba](Documentacion/Matriz.pdf)
 
+- [UML del modelo](Documentacion/UML_Modelo.png)
+- [UML de la arquitectura MVC](Documentacion/UML_MVC.png)
+
 La documentación técnica contiene los diagramas UML del modelo y de la organización MVC.
 
 ## Sobre el contenido
 
 U-rgente es un recurso educativo. No envía alertas en tiempo real ni sustituye los comunicados oficiales o las instrucciones de las autoridades universitarias y de emergencia.
+
+## Fuentes de referencia del contenido educativo
+
+Las siguientes publicaciones oficiales de la Universidad de Costa Rica se incluyen como referencias para consultar y contrastar la información educativa de los capítulos:
+
+- [Guía rápida: ¿Cómo actuar ante un evento con atacante activo? (UCR, 2024)](https://vra.ucr.ac.cr/guia-rapida-como-actuar-ante-un-evento-con-atacante-activo/).
+- [Pacífico Informa: protocolo para atención de alertas de emergencia (Sede del Pacífico, 2026)](https://srp.ucr.ac.cr/anuncio/pacifico-informa-protocolo-para-atencion-de-alertas-de-emergencia/).
+- [La nueva aplicación Alertas UCR (UCR, 2026)](https://www.ucr.ac.cr/noticias/2026/4/16/la-nueva-aplicacion-alertas-ucr-ya-le-permite-a-la-comunidad-universitaria-recibir-en-tiempo-real-avisos-de-emergencia.html).
+- [Sobre el uso de números de emergencia en la Universidad (UCR, 2025)](https://www.eoee.ucr.ac.cr/aviso/2025/03/21/sobre-el-uso-de-numeros-de-emergencia-en-la-universidad).
+- [Los operadores del Centro de Monitoreo de la UCR se capacitan en atención de emergencias junto con el 9-1-1 (UCR, 2025)](https://www.ucr.ac.cr/noticias/2025/7/24/los-operadores-del-centro-de-monitoreo-de-la-ucr-se-capacitan-en-atencion-de-emergencias-junto-con-el-9-1-1.html).
+
