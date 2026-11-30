@@ -1,99 +1,70 @@
 # U-rgente
 
-Proyecto programado de Fundamentos de Programación (TM-2100)
+**Libro interactivo de seguridad universitaria**
 
-Universidad de Costa Rica, Sede Regional del Pacífico  
-II semestre, 2026
+Proyecto de Fundamentos de Programación (TM-2100), Universidad de Costa Rica, Sede Regional del Pacífico. II semestre de 2026.
+
+## ¿Qué es U-rgente?
+
+U-rgente es un libro interactivo dirigido a estudiantes universitarios. Su objetivo es ayudar a repasar cómo actuar ante diferentes situaciones de emergencia dentro de la universidad por medio de lecturas, imágenes y preguntas.
+
+El programa contiene tres capítulos:
+
+1. Amenaza o ataque en curso.
+2. Alertas y evacuación.
+3. Comunicación y atención de emergencias.
+
+Cada capítulo incluye cinco preguntas, para un total de quince. Después de responder, el sistema indica si la respuesta fue correcta o incorrecta y muestra una explicación.
 
 ## Integrantes
 
-Brendall Rodríguez  
-Gianfranco Barahona López
+- Brendall Rodríguez Villalobos.
+- Gianfranco Barahona López.
 
-## ¿De qué trata nuestro proyecto?
+## Herramientas utilizadas
 
-U-rgente es un libro interactivo que desarrollamos en Java con la intención de enseñar a los estudiantes cómo actuar ante diferentes situaciones de emergencia dentro de la universidad.
+- Java (JDK 25).
+- Apache NetBeans.
+- Maven.
+- Java Swing para las ventanas y los botones.
+- Arquitectura MVC (modelo, vista y controlador).
 
-La idea es que el usuario aprenda mediante pequeñas lecturas y preguntas acompañadas de imágenes que representan situaciones que podrían ocurrir dentro del campus. Al responder, el programa le indica si acertó o no y le explica el motivo.
+## Cómo descargar y ejecutar el proyecto
 
-Buscamos que el contenido sea fácil de entender y que el estudiante pueda aprender de una manera más interactiva.
+1. Entrar al repositorio de GitHub y seleccionar **Code > Download ZIP**.
+2. Descomprimir el archivo descargado.
+3. Abrir Apache NetBeans y seleccionar la carpeta del proyecto que contiene el archivo `pom.xml`.
+4. Ejecutar **Clean and Build** para compilar el proyecto. Maven puede necesitar conexión a Internet para descargar dependencias.
+5. Ejecutar el proyecto con **F6** o desde la clase `main.Principal`.
 
-## Contenido del libro
+## Funciones del programa
 
-El libro está dividido en tres capítulos, cada uno con una lectura informativa y cinco preguntas.
-
-En el primer capítulo se trabaja el tema de amenazas o ataques en curso, donde el usuario debe escoger entre dos imágenes. El segundo capítulo se encuentra en desarrollo. En el tercero se trabaja la comunicación y atención de emergencias mediante una imagen que representa una situación y tres posibles respuestas.
-
-En total, el libro tendrá 15 preguntas.
-
-## Cómo ejecutarlo
-
-El proyecto fue desarrollado en NetBeans utilizando Java 25 y Maven. Para ejecutarlo se debe descargar o clonar el repositorio de GitHub y abrir desde NetBeans la carpeta que contiene el archivo `pom.xml`.
-
-Una vez abierto, se recomienda realizar un Clean and Build y posteriormente ejecutar la clase `main.Principal` o presionar F6.
-
-Es necesario tener instalado el JDK 25. Durante la primera compilación, Maven descargará las dependencias necesarias para el funcionamiento del programa.
+- Iniciar el libro desde la portada.
+- Leer los tres capítulos y responder sus actividades.
+- Resolver preguntas con imágenes, de verdadero o falso y de selección de opciones.
+- Recibir una explicación y un sonido al confirmar cada respuesta.
+- Consultar el total de aciertos, errores, porcentaje y resultados por capítulo.
+- Ver el historial de intentos y realizar hasta tres intentos durante la sesión.
+- Volver al menú y salir del programa.
 
 ## Organización del código
 
-Para organizar el proyecto utilizamos la arquitectura MVC, separando el código en los paquetes modelo, vista, controlador y main.
+- `src/main/java/main/`: clase principal para iniciar el programa.
+- `src/main/java/modelo/`: clases del libro, preguntas y registro de resultados.
+- `src/main/java/vista/`: formularios gráficos de Swing.
+- `src/main/java/controlador/`: manejo de botones, navegación y coordinación con el modelo.
+- `src/main/resources/imagenes/`: imágenes utilizadas en las pantallas y las preguntas.
+- `src/main/resources/Sonidos/`: sonidos de las respuestas.
+- `pom.xml`: configuración del proyecto Maven.
 
-En el modelo manejamos la información del libro, las páginas, las preguntas, las respuestas y los intentos. En la vista tenemos las interfaces gráficas que realizamos con el diseñador de NetBeans. El controlador se encarga de comunicar el modelo con la vista y manejar las acciones que realiza el usuario.
+## Documentación 
 
-Por último, en el paquete main tenemos la clase Principal, desde donde se inicia el programa.
+- [Manual de usuario](Documentacion/Manual.pdf)
+- [Documentación técnica](Documentacion/DocumentacionTecnical.pdf)
+- [Matriz de casos de prueba](Documentacion/Matriz.pdf)
 
-## Clases principales
+La documentación técnica contiene los diagramas UML del modelo y de la organización MVC.
 
-La clase Libro guarda las páginas mediante un ArrayList. Tenemos una clase abstracta llamada Pagina, de la cual heredan PaginaInformativa y PaginaActividad.
+## Sobre el contenido
 
-PaginaInformativa contiene las lecturas del libro, mientras que PaginaActividad se encarga de manejar las preguntas, las opciones, las respuestas correctas y los intentos realizados.
-
-ControladorUrgente maneja actualmente el primer capítulo y ControladorCapitulo3 se encarga del tercero. Las clases GUI_Portada, GUI_Lectura, GUI_Lectura3 y GUI_Resultados corresponden a las diferentes pantallas del programa.
-
-También contamos con la clase ReproductorSonido, que utilizamos para reproducir los sonidos de las respuestas.
-
-## Conceptos utilizados en el proyecto
-
-Durante el desarrollo hemos utilizado diferentes temas vistos en clase, como encapsulamiento, herencia, clases abstractas, arreglos, ArrayList, manejo de excepciones y eventos mediante ActionListener.
-
-Utilizamos arreglos unidimensionales para guardar las preguntas, las respuestas correctas y las explicaciones. Las opciones de respuesta se almacenan en un arreglo bidimensional y utilizamos un ArrayList para guardar las páginas del libro.
-
-También incorporamos la concurrencia mediante Runnable y Thread para reproducir los sonidos sin detener el funcionamiento de la interfaz.
-
-## Imágenes y sonidos
-
-Para las actividades utilizamos ilustraciones que representan diferentes situaciones de emergencia. Tratamos de mantener el mismo personaje y estilo gráfico durante todo el libro.
-
-Agregamos un sonido para las respuestas correctas y otro para las incorrectas. Para reproducirlos utilizamos la biblioteca JLayer, siguiendo como referencia el proyecto realizado por la profesora en clase.
-
-Las imágenes y los sonidos se encuentran dentro de la carpeta `src/main/resources`.
-
-## Navegación y validaciones
-
-El usuario puede leer el contenido, seleccionar una respuesta y avanzar entre las preguntas. Si intenta continuar sin seleccionar ninguna opción, el programa muestra un aviso.
-
-Una vez confirmada la respuesta, se muestra una explicación indicando si es correcta o incorrecta. También se controla que una misma pregunta no se contabilice varias veces al presionar repetidamente el botón.
-
-Al terminar las actividades se muestran los resultados obtenidos.
-
-## Fuentes consultadas
-
-Para desarrollar las lecturas y las preguntas utilizamos información publicada por la Universidad de Costa Rica relacionada con la seguridad universitaria y la atención de emergencias.
-
-Universidad de Costa Rica: https://www.ucr.ac.cr/
-
-Vicerrectoría de Administración: https://vra.ucr.ac.cr/
-
-Sede Regional del Pacífico: https://srp.ucr.ac.cr/
-
-Oficina de Bienestar y Salud: https://obs.ucr.ac.cr/
-
-Circular VRA-9-2025 sobre las líneas de emergencia y asistencia: https://vra.ucr.ac.cr/wp-content/uploads/2025/03/Circular-VRA-9-2025.pdf
-
-## Documentación
-
-Como parte de la entrega final se incorporará al repositorio el manual de usuario, la documentación técnica, el diagrama UML actualizado y los casos de prueba realizados durante el desarrollo.
-
-## Estado actual del proyecto
-
-Actualmente tenemos desarrollados los capítulos 1 y 3. Nos encontramos trabajando en el segundo capítulo, la integración de los tres capítulos y los resultados generales del libro.
+U-rgente es un recurso educativo. No envía alertas en tiempo real ni sustituye los comunicados oficiales o las instrucciones de las autoridades universitarias y de emergencia.
