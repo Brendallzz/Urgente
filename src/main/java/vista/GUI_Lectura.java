@@ -235,7 +235,7 @@ public class GUI_Lectura extends javax.swing.JFrame {
         jPanel1.add(lbl_Pregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 140, 860, 65));
 
         lbl_Lectura.setEditable(false);
-        lbl_Lectura.setFont(new java.awt.Font("Rockwell", 0, 20)); // NOI18N
+        lbl_Lectura.setFont(new java.awt.Font("Rockwell", 0, 15)); // NOI18N
         lbl_Lectura.setForeground(new java.awt.Color(255, 255, 255));
         lbl_Lectura.setLineWrap(true);
         lbl_Lectura.setWrapStyleWord(true);
